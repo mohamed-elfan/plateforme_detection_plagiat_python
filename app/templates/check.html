@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="card narrow">
+  <h2>Verifier un document</h2>
+  <form method="post" enctype="multipart/form-data">
+    <label>Document a verifier (.txt, .pdf, .docx)</label>
+    <input type="file" name="file" required>
+    <button class="btn" type="submit">Analyser</button>
+  </form>
+</section>
+
+{% if results is not none %}
+<section class="card">
+  <h3>Rapport pour: {{ checked_filename }}</h3>
+  {% if results %}
+    {% for result in results %}
+      <div class="result">
+        <div class="result-head">
+          <strong>{{ result.filename }}</strong>
+          <span class="score">{{ result.score }}%</span>
+        </div>
+        <div class="bar"><div style="width: {{ result.score }}%"></div></div>
+        {% if result.matches %}
+          <h4>Passages similaires</h4>
+          {% for match in result.matches %}
+            <div class="match">
+              <p><b>Document verifie:</b> {{ match.submitted }}</p>
+              <p><b>Source:</b> {{ match.source }}</p>
+              <small>Similarite phrase: {{ match.similarity }}</small>
+            </div>
+          {% endfor %}
+        {% else %}
+          <p>Aucun passage tres similaire detecte.</p>
+        {% endif %}
+      </div>
+    {% endfor %}
+  {% else %}
+    <p>La base est vide. Ajoutez d'abord des travaux.</p>
+  {% endif %}
+</section>
+{% endif %}
+{% endblock %}

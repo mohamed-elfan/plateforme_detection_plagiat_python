@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="hero">
+
+    <h1>
+        Easily spot and correct plagiarism to make sure that your work is one-of-a-kind.
+    </h1>
+
+    <div class="checker-box">
+
+        <textarea placeholder="Enter text here or upload file to check for plagiarism."></textarea>
+
+        <div class="actions">
+
+            <label class="action-card">
+                <input type="file" name="file">
+                <div class="icon">📤</div>
+                <span>Upload File</span>
+            </label>
+
+            <div class="action-card">
+                <div class="icon">📄</div>
+                <span>Sample Text</span>
+            </div>
+
+            <div class="action-card">
+                <div class="icon">📋</div>
+                <span>Paste Text</span>
+            </div>
+
+        </div>
+
+        <div class="bottom-bar">
+            <button>Check for Plagiarism</button>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
